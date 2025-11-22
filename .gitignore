@@ -1,0 +1,116 @@
+# ============================================
+# TrustLink Root .gitignore
+# ============================================
+
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Environment Variables (CRITICAL - DO NOT COMMIT)
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+.env.*.local
+*.env
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Build outputs
+dist/
+build/
+dist-ssr/
+*.local
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# IDE and Editor files
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.code-workspace
+
+# Hardhat / Blockchain specific
+cache/
+artifacts/
+typechain/
+typechain-types/
+deployments/
+coverage/
+coverage.json
+gas-report.txt
+deployment-*.json
+
+# Test coverage
+coverage/
+.nyc_output/
+*.lcov
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Optional npm cache
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Dependency directories
+jspm_packages/
+
+# Compiled binary addons
+build/Release
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# OneDrive sync files (Windows)
+~$*
+*.odt
+
+# Windows specific
+*.lnk
+
+# MacOS specific
+.AppleDouble
+.LSOverride
+
