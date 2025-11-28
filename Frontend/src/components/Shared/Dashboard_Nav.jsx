@@ -33,18 +33,21 @@ const Dashboard_Nav = () => {
 
           {/* Desktop Menu */}
           <div className="hidden xl:flex items-center space-x-6">
-            {role === 'client' ? (
-              <>
-                <Link to='/client/home' className="text-gray-700 hover:text-red-500 transition-colors">Find Talent</Link>
-                <Link to='/client/createjob' className="text-gray-700 hover:text-red-500 transition-colors">Post a Job</Link>
-                <Link to='/client/postedjob' className="text-gray-700 hover:text-red-500 transition-colors">My Jobs</Link>
-              </>
-            ) : (
-              <>
-                <Link to='/freelancer/Searchjob' className="text-gray-700 hover:text-red-500 transition-colors">Find Work</Link>
-                <Link to='/freelancer/proposal' className="text-gray-700 hover:text-red-500 transition-colors">My Proposals</Link>
-                <Link to='/freelancer/profile' className="text-gray-700 hover:text-red-500 transition-colors">Profile</Link>
-              </>
+            {/* Only show navigation links if user is logged in */}
+            {isAuthed && (
+              role === 'client' ? (
+                <>
+                  <Link to='/client/home' className="text-gray-700 hover:text-red-500 transition-colors">Find Talent</Link>
+                  <Link to='/client/createjob' className="text-gray-700 hover:text-red-500 transition-colors">Post a Job</Link>
+                  <Link to='/client/postedjob' className="text-gray-700 hover:text-red-500 transition-colors">My Jobs</Link>
+                </>
+              ) : (
+                <>
+                  <Link to='/freelancer/Searchjob' className="text-gray-700 hover:text-red-500 transition-colors">Find Work</Link>
+                  <Link to='/freelancer/proposal' className="text-gray-700 hover:text-red-500 transition-colors">My Proposals</Link>
+                  <Link to='/freelancer/profile' className="text-gray-700 hover:text-red-500 transition-colors">Profile</Link>
+                </>
+              )
             )}
 
             {/* Search Bar */}
@@ -57,12 +60,16 @@ const Dashboard_Nav = () => {
               <FiSearch className="absolute top-1/2 right-3 transform -translate-y-1/2 text-gray-500" />
             </div>
 
-            {/* Auth / Wallet CTAs */}
-            {!isConnected && (
-              <button onClick={() => modal.open()} className="text-gray-700 border px-4 py-2 rounded-full hover:text-red-500 transition-colors">Connect Wallet</button>
+            {/* Auth / Wallet CTAs - Only show if not logged in */}
+            {!isAuthed && (
+              <>
+                {!isConnected && (
+                  <button onClick={() => modal.open()} className="text-gray-700 border px-4 py-2 rounded-full hover:text-red-500 transition-colors">Connect Wallet</button>
+                )}
+                <Link to='/login' className="text-gray-700 border px-4 py-2 rounded-full hover:text-red-500 transition-colors">Log in</Link>
+                <Link to='/signup' className="bg-red-500 text-white px-4 py-2 rounded-full hover:bg-red-600 transition-colors">Sign up</Link>
+              </>
             )}
-            <Link to='/login' className="text-gray-700 border px-4 py-2 rounded-full hover:text-red-500 transition-colors">Log in</Link>
-            <Link to='/signup' className="bg-red-500 text-white px-4 py-2 rounded-full hover:bg-red-600 transition-colors">Sign up</Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -119,18 +126,21 @@ const Dashboard_Nav = () => {
         >
           <div className="xl:hidden absolute top-18 left-0 right-0 z-50">
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white rounded-lg shadow-lg mt-4">
-              {role === 'client' ? (
-                <>
-                  <Link to='/client/home' onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50">Find Talent</Link>
-                  <Link to='/client/createjob' onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50">Post a Job</Link>
-                  <Link to='/client/postedjob' onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50">My Jobs</Link>
-                </>
-              ) : (
-                <>
-                  <Link to='/freelancer/Searchjob' onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50">Find Work</Link>
-                  <Link to='/freelancer/proposal' onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50">My Proposals</Link>
-                  <Link to='/freelancer/profile' onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50">Profile</Link>
-                </>
+              {/* Only show navigation links if user is logged in */}
+              {isAuthed && (
+                role === 'client' ? (
+                  <>
+                    <Link to='/client/home' onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50">Find Talent</Link>
+                    <Link to='/client/createjob' onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50">Post a Job</Link>
+                    <Link to='/client/postedjob' onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50">My Jobs</Link>
+                  </>
+                ) : (
+                  <>
+                    <Link to='/freelancer/Searchjob' onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50">Find Work</Link>
+                    <Link to='/freelancer/proposal' onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50">My Proposals</Link>
+                    <Link to='/freelancer/profile' onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50">Profile</Link>
+                  </>
+                )
               )}
               
               {/* Mobile Search */}
@@ -145,20 +155,22 @@ const Dashboard_Nav = () => {
                 </div>
               </div>
               
-              {/* Mobile Auth Buttons */}
-              <div className="px-3 py-2 space-y-2">
-                {!isConnected && (
-                  <button onClick={() => { setIsOpen(false); modal.open(); }} className="block w-full text-center px-3 py-2 rounded-md border text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50">
-                    Connect Wallet
-                  </button>
-                )}
-                <Link to={`/login`} onClick={() => setIsOpen(false)} className="block text-center px-3 py-2 rounded-md border text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50">
-                  Log in
-                </Link>
-                <Link to={`/signup`} onClick={() => setIsOpen(false)} className="block text-center px-3 py-2 rounded-md text-base font-medium bg-red-500 text-white hover:bg-red-600">
-                  Sign up
-                </Link>
-              </div>
+              {/* Mobile Auth Buttons - Only show if not logged in */}
+              {!isAuthed && (
+                <div className="px-3 py-2 space-y-2">
+                  {!isConnected && (
+                    <button onClick={() => { setIsOpen(false); modal.open(); }} className="block w-full text-center px-3 py-2 rounded-md border text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50">
+                      Connect Wallet
+                    </button>
+                  )}
+                  <Link to={`/login`} onClick={() => setIsOpen(false)} className="block text-center px-3 py-2 rounded-md border text-base font-medium text-gray-700 hover:text-red-500 hover:bg-gray-50">
+                    Log in
+                  </Link>
+                  <Link to={`/signup`} onClick={() => setIsOpen(false)} className="block text-center px-3 py-2 rounded-md text-base font-medium bg-red-500 text-white hover:bg-red-600">
+                    Sign up
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         </Transition>

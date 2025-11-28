@@ -1,9 +1,67 @@
+import { useEffect, useState } from 'react';
 import UserImg from '../../../assets/user.png';
 import { Link } from 'react-router-dom';
 import { useOnboarding } from '../../../context/OnboardingContext';
 
 const ProfileSummary = () => {
   const { formData } = useOnboarding();
+  const [userData, setUserData] = useState(null);
+
+  useEffect(() => {
+    // Get user data from localStorage
+    const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+    setUserData(storedUser);
+  }, []);
+
+  // Get display name - prioritize formData, then userData, then wallet address
+  const getDisplayName = () => {
+    if (formData.firstName && formData.lastName) {
+      return `${formData.firstName} ${formData.lastName}`;
+    }
+    // Check multiple possible locations for name
+    const userName = userData?.name || 
+                     userData?.profile?.name || 
+                     (userData?.firstName && userData?.lastName ? `${userData.firstName} ${userData.lastName}` : null);
+    if (userName) {
+      return userName;
+    }
+    if (userData?.address) {
+      return userData.address.slice(0, 6) + '...' + userData.address.slice(-4);
+    }
+    return 'Freelancer';
+  };
+
+  // Get display title
+  const getDisplayTitle = () => {
+    if (formData.title) {
+      return formData.title;
+    }
+    // Check multiple possible locations for title
+    const userTitle = userData?.title || 
+                      userData?.profile?.title || 
+                      userData?.role;
+    if (userTitle) {
+      return userTitle;
+    }
+    return 'Blockchain Developer';
+  };
+
+  // Get profile image - check multiple sources
+  const getProfileImage = () => {
+    // 1. Check onboarding formData (if user is in onboarding)
+    if (formData.profileImage) {
+      return URL.createObjectURL(formData.profileImage);
+    }
+    // 2. Check userData from backend/localStorage (profileImage URL)
+    if (userData?.profileImage) {
+      return userData.profileImage;
+    }
+    if (userData?.profile?.imageUrl) {
+      return userData.profile.imageUrl;
+    }
+    // 3. Fallback to default image
+    return UserImg;
+  };
 
   const calculateProfileProgress = () => {
     let completedSections = 0;
@@ -27,13 +85,17 @@ const ProfileSummary = () => {
     <div className="bg-white p-10 rounded-lg shadow-md flex flex-col items-center">
       <div className='w-[220px] h-[220px] overflow-hidden rounded-lg'>
         <img 
-          src={formData.profileImage ? URL.createObjectURL(formData.profileImage) : UserImg}
+          src={getProfileImage()}
           alt="Profile" 
           className="rounded-lg object-cover w-full h-full"
+          onError={(e) => {
+            // If image fails to load, use default
+            e.target.src = UserImg;
+          }}
         />
       </div>  
-      <h3 className="text-2xl font-bold mt-2">{formData.firstName ? formData.firstName : "Adam"} {formData.lastName ? formData.lastName : "Smith"}</h3>
-      <p className="text-gray-600">{formData.title ? formData.title : "User Experience Designer"}</p>
+      <h3 className="text-2xl font-bold mt-2">{getDisplayName()}</h3>
+      <p className="text-gray-600">{getDisplayTitle()}</p>
       <div className="mt-4 w-full flex flex-col">
         <p className="text-gray-700 font-bold flex justify-between">
           Set up your account: <span>{setupProgress}%</span>

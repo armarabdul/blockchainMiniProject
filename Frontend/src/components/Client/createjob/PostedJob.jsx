@@ -31,12 +31,17 @@ function Postedjob ({ onSignOut }) {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [user, setUser] = useState(null);
 
   useEffect(() => {
+    // Load user data
+    const userData = JSON.parse(localStorage.getItem('user') || '{}');
+    setUser(userData);
+    
     const load = async () => {
       try {
         const res = await getJobs();
-        const currentAddress = JSON.parse(localStorage.getItem('user') || '{}')?.address;
+        const currentAddress = userData?.address;
         const list = Array.isArray(res?.jobs) ? res.jobs : (Array.isArray(res) ? res : []);
         const mine = list.filter(j => (j.client === currentAddress) || (j.client?.address === currentAddress));
         setJobs(mine);
@@ -137,7 +142,7 @@ return (
       {/*Left wing*/}
        <div className=" flex flex-col items-center justify-center w-full gap-6 mt-[7em] lg:w-[60vw]  lg:ml-[2vw] lg:mt-0 ">
        <div className="welcome text-center  lg:absolute
-        lg:top-[125px] lg:left-[3vw] text-[#2A1E17] text-xl font-normal">Welcome back, <span className="font-bold">Adam Smith</span></div> {/* Name of the user */}
+        lg:top-[125px] lg:left-[3vw] text-[#2A1E17] text-xl font-normal">Welcome back, <span className="font-bold">{user?.name || user?.address?.slice(0, 6) + '...' + user?.address?.slice(-4) || 'User'}</span></div> {/* Name of the user */}
  {/* Job posting */}
       <div className=" items-start gap-4  bg-white p-4  rounded-lg shadow-lg relative w-full lg:flex-row lg:mt-[178px] lg:w-[60vw]">
         {/* Job posting text */}
@@ -287,8 +292,8 @@ return (
 
 <div className="Name text-center">
   {/* Name of the user */}
-<div className="text text-[#2A1E17]  text-xl font-bold">Adam smith</div> 
-<div className="text text-[#2A1E17] text-sm font-normal opacity-90 ">TrustLinklab</div>
+<div className="text text-[#2A1E17]  text-xl font-bold">{user?.name || user?.address?.slice(0, 6) + '...' + user?.address?.slice(-4) || 'User'}</div> 
+<div className="text text-[#2A1E17] text-sm font-normal opacity-90 ">TrustLink Platform</div>
 
 </div>
     

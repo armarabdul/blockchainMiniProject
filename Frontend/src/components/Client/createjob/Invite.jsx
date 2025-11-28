@@ -13,6 +13,10 @@ import ReviewImg from '../../../assets/reviewImg.png';
 
 
 const Invite = () => {
+  // Get user data from localStorage
+  const userData = JSON.parse(localStorage.getItem('user') || '{}');
+  const userName = userData?.name || userData?.address?.slice(0, 6) + '...' + userData?.address?.slice(-4) || 'Freelancer';
+  const userTitle = userData?.title || userData?.role || 'Blockchain Developer';
 
   const portfolioItems = [
     {
@@ -152,8 +156,8 @@ const currentDate = new Date().toLocaleTimeString([], { hour: '2-digit', minute:
           <div className="space-x-2 space-y-4">
             <div className='flex xs:flex-nowrap flex-wrap justify-between items-center'>
               <div>
-                <h1 className="text-3xl font-bold">Adam Smith</h1>
-                <p className="text-gray-400">User Experience Designer, Graphic Designer</p>                
+                <h1 className="text-3xl font-bold">{userName}</h1>
+                <p className="text-gray-400">{userTitle}</p>                
               </div>
               <button className="px-10 py-3 max-xs:mt-5 text-sm h-fit border border-[#FF4C4A] rounded-full text-[#FF4C4A] font-bold lg:px-[2em]">
               Edit Profile

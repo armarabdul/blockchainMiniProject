@@ -1,6 +1,22 @@
 import "@nomicfoundation/hardhat-toolbox";
 import "dotenv/config";
 
+// Helper function to validate private key
+function getValidPrivateKey() {
+  const privateKey = process.env.PRIVATE_KEY;
+  if (!privateKey || privateKey.trim() === '' || privateKey === 'your_private_key_here') {
+    return null;
+  }
+  // Check if it's a valid hex string (64 characters, optionally with 0x prefix)
+  const cleanKey = privateKey.startsWith('0x') ? privateKey.slice(2) : privateKey;
+  if (cleanKey.length !== 64 || !/^[0-9a-fA-F]+$/.test(cleanKey)) {
+    return null;
+  }
+  return privateKey;
+}
+
+const validPrivateKey = getValidPrivateKey();
+
 const config = {
   solidity: {
     version: "0.8.20",
@@ -14,13 +30,13 @@ const config = {
   networks: {
     citrea: {
       url: process.env.CITREA_RPC_URL || "https://rpc.testnet.citrea.xyz",
-      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
+      accounts: validPrivateKey ? [validPrivateKey] : [],
       chainId: 5115,
       timeout: 60000,
     },
     sepolia: {
       url: process.env.SEPOLIA_RPC_URL || process.env.SEPOLIA_RPC || "https://sepolia.infura.io/v3/YOUR_INFURA_KEY",
-      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
+      accounts: validPrivateKey ? [validPrivateKey] : [],
       chainId: 11155111,
       timeout: 60000,
     },

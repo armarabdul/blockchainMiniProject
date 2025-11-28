@@ -60,11 +60,15 @@ const Login = () => {
       }
 
       // Verify signature and get JWT token
-  const { token } = await verifySignature(signerAddress, signature);
+      const { token, user: userData } = await verifySignature(signerAddress, signature);
 
-      // Store token and user info
+      // Store token and full user info from backend
       localStorage.setItem('token', token);
-      localStorage.setItem('user', JSON.stringify({ address }));
+      localStorage.setItem('user', JSON.stringify({
+        address: signerAddress,
+        ...userData, // Include all user data from backend (name, email, etc.)
+        name: userData?.name || userData?.profile?.name || null
+      }));
       localStorage.setItem('role', role);
 
       toast.success('Successfully logged in!');
@@ -91,9 +95,13 @@ const Login = () => {
       console.log('API Base URL:', import.meta.env.VITE_API_URL || 'http://localhost:5000/api');
       
       // Try the actual login request directly
-      const { token, user } = await socialAuth(email, 'google', 'dummy');
+      const { token, user: userData } = await socialAuth(email, 'google', 'dummy');
       localStorage.setItem('token', token);
-      localStorage.setItem('user', JSON.stringify(user || { email }));
+      localStorage.setItem('user', JSON.stringify({
+        email,
+        ...userData, // Include all user data from backend
+        name: userData?.name || userData?.profile?.name || email.split('@')[0]
+      }));
       localStorage.setItem('role', role);
       toast.success('Logged in with email');
       if (role === 'freelancer') {

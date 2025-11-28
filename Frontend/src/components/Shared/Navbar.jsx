@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {BellIcon, MagnifyingGlassIcon} from '@heroicons/react/20/solid';
 import { Menu } from '@headlessui/react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -12,6 +12,30 @@ const Navbar = () => {
   const [hasNotifications, setHasNotifications] = useState(true);
   const navigate = useNavigate();
   const { formData } = useOnboarding();
+  const [userData, setUserData] = useState(null);
+
+  useEffect(() => {
+    // Get user data from localStorage
+    const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+    setUserData(storedUser);
+  }, []);
+
+  // Get profile image - check multiple sources
+  const getProfileImage = () => {
+    // 1. Check onboarding formData (if user is in onboarding)
+    if (formData.profileImage) {
+      return URL.createObjectURL(formData.profileImage);
+    }
+    // 2. Check userData from backend/localStorage (profileImage URL)
+    if (userData?.profileImage) {
+      return userData.profileImage;
+    }
+    if (userData?.profile?.imageUrl) {
+      return userData.profile.imageUrl;
+    }
+    // 3. Fallback to default image
+    return UserImg;
+  };
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -99,9 +123,13 @@ const Navbar = () => {
             <Menu as="div" className="relative">
               <Menu.Button className="flex items-center space-x-2">
                 <img
-                  src={UserImg}
+                  src={getProfileImage()}
                   alt="Profile"
-                  className="w-10 h-10 rounded-full"
+                  className="w-10 h-10 rounded-full object-cover"
+                  onError={(e) => {
+                    // If image fails to load, use default
+                    e.target.src = UserImg;
+                  }}
                 />
                 {hasNotifications && (
                   <span className="absolute top-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></span>
